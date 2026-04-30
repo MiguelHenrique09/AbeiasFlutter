@@ -12,6 +12,44 @@ class Carrinho extends StatefulWidget {
 class _CarrinhoState extends State<Carrinho> {
   Map<int, int> quantidades = {};
 
+  void abrirDialogPedido() {
+    showDialog(
+      context: context,
+      builder: (context) {
+        return AlertDialog(
+          title: const Text("Finalizar Pedido"),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Text("Informe o endereço de entrega:"),
+              const SizedBox(height: 10),
+              TextField(
+                decoration: const InputDecoration(
+                  hintText: "Rua, número, bairro...",
+                  border: OutlineInputBorder(),
+                ),
+              ),
+            ],
+          ),
+          actions: [
+            ElevatedButton(
+              onPressed: () {
+                Navigator.pop(context); // fecha o dialog
+              },
+              child: const Text("Cancelar"),
+            ),
+            ElevatedButton(
+              onPressed: () {
+                Navigator.pop(context); // fecha o dialog
+              },
+              child: const Text("Confirmar"),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
   int getQuantidade(int index) => quantidades[index] ?? 1;
 
   @override
@@ -35,9 +73,7 @@ class _CarrinhoState extends State<Carrinho> {
                       icon: const Icon(Icons.remove),
                       onPressed: () {
                         setState(() {
-                          if (qtd > 1) {
-                            quantidades[i] = qtd - 1;
-                          }
+                          if (qtd > 1) quantidades[i] = qtd - 1;
                         });
                       },
                     ),
@@ -64,16 +100,23 @@ class _CarrinhoState extends State<Carrinho> {
             },
           ),
         ),
+        InkWell(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const SizedBox(height: 10),
+              TextField(
+                decoration: const InputDecoration(
+                  hintText: "Observações",
+                  border: OutlineInputBorder(),
+                ),
+              ),
+            ],
+          ),
+        ),
 
         InkWell(
-          onTap: () {
-            Navigator.pushReplacement(
-              context,
-              MaterialPageRoute(
-                builder: (context) => const Login(title: "Login"),
-              ),
-            );
-          },
+          onTap: abrirDialogPedido,
           child: Container(
             width: double.infinity,
             color: const Color.fromARGB(255, 230, 154, 14),

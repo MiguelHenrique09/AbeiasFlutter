@@ -34,11 +34,9 @@ class _PrincipalState extends State<Principal> {
     _telas(),
     const Carrinho(),
     const Pedidos(),
+    const Login(title: 'Login'),
     const Perfil(),
   ];
-  //   new TelaDois(title: 'Segunda tela'),
-  // new TelaTres(title: 'Terceira tela'),
-  // ];
 
   @override
   void initState() {
