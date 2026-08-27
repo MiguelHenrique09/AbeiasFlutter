@@ -65,10 +65,10 @@ class LocalStorageService {
   }
 
   // Pedidos vindos da "API" simulada
-  Future<void> salvarPedidosCache(List<Map<String, dynamic>> pedidos) async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setString(_chavePedidos, jsonEncode(pedidos));
-  }
+  // Future<void> salvarPedidosCache(List<Map<String, dynamic>> pedidos) async {
+  //   final prefs = await SharedPreferences.getInstance();
+  //   await prefs.setString(_chavePedidos, jsonEncode(pedidos));
+  // }
 
   Future<List<Map<String, dynamic>>> carregarPedidosCache() async {
     final prefs = await SharedPreferences.getInstance();

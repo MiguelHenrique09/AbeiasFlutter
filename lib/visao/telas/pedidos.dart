@@ -15,7 +15,7 @@ class _PedidosState extends State<Pedidos> {
   final LocalStorageService _storage = LocalStorageService();
 
   List<Map<String, dynamic>> _pedidosCliente = [];
-  List<Map<String, dynamic>> _pedidosApi = [];
+  // List<Map<String, dynamic>> _pedidosApi = [];
 
   bool _carregando = true;
   bool _naoLogado = false;
@@ -44,13 +44,13 @@ class _PedidosState extends State<Pedidos> {
 
   Future<void> _carregarPedidos() async {
     final pedidosCliente = await _storage.carregarPedidosCliente();
-    final cache = await _storage.carregarPedidosCache();
+    // final cache = await _storage.carregarPedidosCache();
 
     if (!mounted) return;
 
     setState(() {
       _pedidosCliente = pedidosCliente;
-      _pedidosApi = cache;
+      // _pedidosApi = cache;
       _carregando = false;
     });
 
@@ -105,7 +105,7 @@ class _PedidosState extends State<Pedidos> {
       );
     }
 
-    final pedidosExibidos = [..._pedidosCliente, ..._pedidosApi];
+    final pedidosExibidos = [..._pedidosCliente];
 
     if (_carregando && pedidosExibidos.isEmpty) {
       return const Center(child: CircularProgressIndicator());

@@ -18,7 +18,7 @@ class AutorizacaoController {
       final authRetorno = Autorizacao(
         usuario: auth.usuario,
         senha: '',
-        tokenAutorizacao: 'token-simulado-${auth.usuario}',
+        tokenAutorizacao: 'token.${auth.usuario}',
       );
       await _storage.salvarAutorizacao(authRetorno);
       return true;
